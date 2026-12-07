@@ -1,6 +1,4 @@
-self.options = {
-    "domain": "3nbf4.com",
-    "zoneId": 10676134
-}
-self.lary = ""
-importScripts('https://3nbf4.com/act/files/service-worker.min.js?r=sw')
+// Retire the legacy root-scoped ad worker. The converter's worker now lives
+// under /xml-to-ableton/ so it cannot control the bAE workspace.
+self.addEventListener("install", event => event.waitUntil(self.skipWaiting()));
+self.addEventListener("activate", event => event.waitUntil(self.registration.unregister()));

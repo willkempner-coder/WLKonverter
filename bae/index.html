@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; worker-src 'self'; connect-src 'self'; object-src 'none'; form-action 'none'; base-uri 'none'">
+  <meta name="description" content="Sync camera clips and production audio into Premiere Pro multicams locally in your browser.">
+  <link rel="canonical" href="https://wlkonverter.cc/bae/">
+  <link rel="icon" href="../assets/bae.png">
+  <link rel="stylesheet" href="../tools.css">
+  <script type="module" src="./app.js"></script>
+  <title>bAE | Premiere multicam sync</title>
+</head>
+<body>
+<main class="shell">
+  <nav><a href="../">← All tools</a></nav>
+  <header class="identity">
+    <img src="../assets/bae.png" alt="" width="64" height="64">
+    <div><h1>bAE</h1><p>Premiere multicam sync</p></div>
+  </header>
+  <p>Your Premiere project and media are processed in this browser. This version supports the Premiere 2026 project format.</p>
+  <section class="card">
+    <h2>Choose files and find matches</h2>
+    <label>Premiere project <input id="project" type="file" disabled accept=".prproj"></label>
+    <label>Match by
+      <select id="mode"><option value="auto">Automatic (timecode, then waveform)</option><option value="timecode">Timecode only</option><option value="waveform">Waveform only</option></select>
+    </label>
+    <div id="media-options">
+      <label>Folder containing camera and production audio files <input id="media" type="file" disabled webkitdirectory multiple></label>
+      <p>Choose the common parent folder for your media. bAE uses the camera’s first audio channel for waveform matching. For timecode only, select that mode above.</p>
+    </div>
+    <details>
+      <summary>Sync options</summary>
+      <div class="pair">
+        <label>Camera bin <input id="video-bin" placeholder="Scan all bins"></label>
+        <label>Audio bin <input id="audio-bin" placeholder="Scan all bins"></label>
+      </div>
+      <label><input id="multi" type="checkbox"> Match multiple audio files per take</label>
+    </details>
+    <div class="actions">
+      <button id="analyze" disabled>Analyze Project</button>
+      <button id="cancel" hidden>Cancel</button>
+    </div>
+    <p id="status" role="status" aria-live="polite">Choose a Premiere project to start.</p>
+  </section>
+  <section class="card" id="results" hidden>
+    <h2>Review matches and build</h2>
+    <label>Match review <textarea id="review" rows="8" spellcheck="false"></textarea></label>
+    <p>Edit the Audio ID and offset columns as needed. Separate multiple values with semicolons.</p>
+    <details><summary>View Audio IDs</summary><pre id="catalog"></pre></details>
+    <label><input id="angles" type="checkbox"> Group simultaneous cameras</label>
+    <label><input id="scenes" type="checkbox"> Create scene timelines</label>
+    <div class="actions"><button id="build">Build Project</button><a class="download" id="download" hidden>Download synced project</a></div>
+    <p>Save the downloaded project next to the original so Premiere can resolve relative media links.</p>
+  </section>
+</main>
+</body>
+</html>
